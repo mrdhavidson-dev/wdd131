@@ -3,11 +3,11 @@
   --accent: #e8c547;
   --bg: #f7f5f0;
   --text: #222;
+  /* Same side spacing for header, main, and footer so edges align */
+  --gutter: max(1rem, calc((100% - 1000px) / 2));
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -24,7 +24,7 @@ header {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  padding: 0.75rem 1rem;
+  padding: 0.75rem var(--gutter);
 }
 
 .site-title {
@@ -34,7 +34,6 @@ header {
   font-weight: 700;
 }
 
-/* Hamburger button */
 #menu {
   background: none;
   border: none;
@@ -43,16 +42,13 @@ header {
   cursor: pointer;
 }
 
-/* Nav: hidden by default on mobile */
 nav {
   display: none;
   flex-direction: column;
   width: 100%;
 }
 
-nav.open {
-  display: flex;
-}
+nav.open { display: flex; }
 
 nav a {
   color: #fff;
@@ -63,33 +59,34 @@ nav a {
 }
 
 nav a:hover,
-nav a:focus {
+nav a:focus,
+nav a[aria-current="page"] {
   background: var(--accent);
   color: var(--primary);
   padding-left: 0.5rem;
 }
 
-/* Main */
+/* Main: responsive grid with no breakpoint needed */
 main {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 1rem;
-   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+  padding: 1rem var(--gutter);
 }
 
 h1 {
+  grid-column: 1 / -1;
+  margin: 0.5rem 0;
   font-family: "Lora", serif;
   color: var(--primary);
   text-align: center;
-  grid-column: 1 / -1;
 }
 
-/* Grid: 1 column on mobile */
-
+/* Temple cards: all identical in structure and size */
 figure {
   margin: 0;
+  display: flex;
+  flex-direction: column;
   background: #fff;
   border-radius: 8px;
   overflow: hidden;
@@ -97,44 +94,39 @@ figure {
 }
 
 figure img {
+  display: block;
   width: 100%;
   height: auto;
-  display: block;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
 }
 
 figcaption {
-  padding: 0.75rem;
-  text-align: center;
-  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.75rem 1rem 1rem;
+  text-align: left;
+  font-size: 0.95rem;
 }
+
+figcaption h2 {
+  margin: 0 0 0.25rem;
+  font-family: "Lora", serif;
+  font-size: 1.15rem;
+  color: var(--primary);
+}
+
+figcaption p { margin: 0; }
+figcaption .label { font-weight: 600; }
 
 /* Footer */
 footer {
   background: var(--primary);
   color: #fff;
   text-align: center;
-  padding: 1rem;
+  padding: 1rem var(--gutter);
   margin-top: 1rem;
 }
 
-footer p {
-  margin: 0.25rem 0;
-}
-
-@media screen and (max-width:500px){
- main{
-    grid-template-columns: repeat(3,1fr);
-    gap: 0.4rem;
-    padding: 0.4rem;
- }
-
- figure img {
-    aspect-ratio: 1/1;
-    object-fit: cover;
- }
-
- figcaption {
-    font-size: 0.6rem;
-    padding: 0.2rem;
- }
-}
+footer p { margin: 0.25rem 0; }

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Golden Bean Café Site Plan</title>
+  <meta name="description" content="Website plan for Golden Bean Café: site name, purpose, scenarios, color scheme, typography, and wireframes.">
+  <meta name="author" content="David Kwablah Honu">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&amp;family=Young+Serif&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/siteplan.css">
+</head>
+<body>
+  <header>
+    <svg class="logo" viewBox="0 0 64 64" role="img" aria-labelledby="logo-title">
+      <title id="logo-title">Golden Bean Café logo: a golden coffee bean</title>
+      <circle cx="32" cy="32" r="30" fill="#E0A93B"/>
+      <ellipse cx="32" cy="32" rx="14" ry="20" transform="rotate(30 32 32)" fill="#2A1B14"/>
+      <path d="M24 46 C34 36 30 28 40 18" fill="none" stroke="#E0A93B" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>Golden Bean Café</h1>
+      <p class="subtitle">Website Plan</p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Site Name</h2>
+      <p><strong>Golden Bean Café</strong> is a small, locally owned coffee shop.</p>
+      <p>I chose this name because “golden” suggests a warm, freshly roasted cup and “bean” says coffee right away, so visitors know what the site is about before they read anything else. It is short, easy to remember, and works well as a logo.</p>
+      <p>Optional domain: goldenbean-cafe.com</p>
+    </section>
+
+    <section>
+      <h2>Site Purpose</h2>
+      <p>The site introduces the café to the community and helps visitors decide to stop by. It will provide:</p>
+      <ul>
+        <li>The café’s story and opening hours on the home page.</li>
+        <li>A menu page where visitors can filter items by category: hot drinks, cold drinks, and pastries.</li>
+        <li>A gallery of photos of the café, drinks, and baked goods.</li>
+        <li>A contact page with a form that checks the visitor’s name, email, and message before it is sent.</li>
+      </ul>
+      <p>The site will be responsive so it works on phones, tablets, and desktops.</p>
+    </section>
+
+    <section>
+      <h2>Scenarios</h2>
+      <p>Questions a typical visitor would ask:</p>
+      <ul>
+        <li>What time does the café open and close today?</li>
+        <li>Which cold drinks and pastries are on the menu?</li>
+        <li>Where is the café, and how can I contact the owner about an order?</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Color Scheme</h2>
+      <p>These colors are used on this document and will carry over to the café site.</p>
+      <ul class="swatches">
+        <li><span class="swatch pine" aria-hidden="true"></span><span><strong>Pine</strong> #1F4A40: header, footer, and wireframe headers.</span></li>
+        <li><span class="swatch roast" aria-hidden="true"></span><span><strong>Dark Roast</strong> #2A1B14: body text and headings.</span></li>
+        <li><span class="swatch gold" aria-hidden="true"></span><span><strong>Golden Bean</strong> #E0A93B: accents, borders, and the logo.</span></li>
+        <li><span class="swatch steam" aria-hidden="true"></span><span><strong>Steam</strong> #F1F4EF: page background.</span></li>
+        <li><span class="swatch crema" aria-hidden="true"></span><span><strong>Crema</strong> #7A4A0E: links and buttons on the light background.</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Typography</h2>
+      <ul class="fonts">
+        <li><span class="font-head">Young Serif</span>: headings and the site name.</li>
+        <li><span class="font-body">Figtree</span>: body text, navigation, menu items, and form labels.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Wireframes</h2>
+      <p>Home page layout in the mobile and desktop views.</p>
+      <div class="wireframes">
+        <figure>
+          <svg viewBox="0 0 240 420" role="img" aria-labelledby="mob-title">
+            <title id="mob-title">Mobile wireframe of the home page</title>
+            <rect x="0.5" y="0.5" width="239" height="419" fill="#F1F4EF" stroke="#2A1B14"/>
+            <rect x="0" y="0" width="240" height="44" fill="#1F4A40"/>
+            <text x="12" y="27" font-size="13" fill="#F1F4EF" font-family="sans-serif">Golden Bean Café</text>
+            <path d="M200 16 H224 M200 22 H224 M200 28 H224" stroke="#E0A93B" stroke-width="2.5"/>
+            <rect x="12" y="56" width="216" height="90" fill="#D9E2DC" stroke="#2A1B14"/>
+            <text x="120" y="106" font-size="11" fill="#2A1B14" text-anchor="middle" font-family="sans-serif">Hero photo + tagline</text>
+            <rect x="12" y="158" width="216" height="70" fill="#D9E2DC" stroke="#2A1B14"/>
+            <text x="22" y="178" font-size="11" fill="#2A1B14" font-family="sans-serif">Our story</text>
+            <path d="M22 192 H218 M22 202 H218 M22 212 H170" stroke="#2A1B14"/>
+            <rect x="12" y="240" width="216" height="50" fill="#D9E2DC" stroke="#2A1B14"/>
+            <text x="22" y="260" font-size="11" fill="#2A1B14" font-family="sans-serif">Opening hours</text>
+            <path d="M22 274 H150" stroke="#2A1B14"/>
+            <rect x="12" y="302" width="104" height="70" fill="#D9E2DC" stroke="#2A1B14"/>
+            <text x="64" y="342" font-size="10" fill="#2A1B14" text-anchor="middle" font-family="sans-serif">Featured drink</text>
+            <rect x="124" y="302" width="104" height="70" fill="#D9E2DC" stroke="#2A1B14"/>
+            <text x="176" y="342" font-size="10" fill="#2A1B14" text-anchor="middle" font-family="sans-serif">Featured pastry</text>
+            <rect x="0" y="384" width="240" height="36" fill="#1F4A40"/>
+            <text x="120" y="406" font-size="10" fill="#F1F4EF" text-anchor="middle" font-family="sans-serif">Footer: contact + last modified</text>
+          </svg>
+          <figcaption>Mobile view: one column, menu behind a hamburger button.</figcaption>
+        </figure>
+
+        <figure>
+          <svg viewBox="0 0 480 340" role="img" aria-labelledby="desk-title">
+            <title id="desk-title">Desktop wireframe of the home page</title>
+            <rect x="0.5" y="0.5" width="479" height="339" fill="#F1F4EF" stroke="#2A1B14"/>
+            <rect x="0" y="0" width="480" height="40" fill="#1F4A40"/>
+            <text x="16" y="25" font-size="13" fill="#F1F4EF" font-family="sans-serif">Golden Bean Café</text>
+            <text x="464" y="25" font-size="11" fill="#E0A93B" text-anchor="end" font-family="sans-serif">Home   Menu   Gallery   Contact</text>
+            <rect x="16" y="52" width="448" height="100" fill="#D9E2DC" stroke="#2A1B14"/>
+            <text x="240" y="106" font-size="12" fill="#2A1B14" text-anchor="middle" font-family="sans-serif">Hero photo + tagline</text>
+            <rect x="16" y="164" width="218" height="70" fill="#D9E2DC" stroke="#2A1B14"/>
+            <text x="26" y="184" font-size="11" fill="#2A1B14" font-family="sans-serif">Our story</text>
+            <path d="M26 198 H224 M26 208 H224 M26 218 H180" stroke="#2A1B14"/>
+            <rect x="246" y="164" width="218" height="70" fill="#D9E2DC" stroke="#2A1B14"/>
+            <text x="256" y="184" font-size="11" fill="#2A1B14" font-family="sans-serif">Opening hours</text>
+            <path d="M256 198 H400 M256 208 H400" stroke="#2A1B14"/>
+            <rect x="16" y="246" width="142" height="48" fill="#D9E2DC" stroke="#2A1B14"/>
+            <text x="87" y="274" font-size="10" fill="#2A1B14" text-anchor="middle" font-family="sans-serif">Featured drink</text>
+            <rect x="169" y="246" width="142" height="48" fill="#D9E2DC" stroke="#2A1B14"/>
+            <text x="240" y="274" font-size="10" fill="#2A1B14" text-anchor="middle" font-family="sans-serif">Featured pastry</text>
+            <rect x="322" y="246" width="142" height="48" fill="#D9E2DC" stroke="#2A1B14"/>
+            <text x="393" y="274" font-size="10" fill="#2A1B14" text-anchor="middle" font-family="sans-serif">Gallery preview</text>
+            <rect x="0" y="306" width="480" height="34" fill="#1F4A40"/>
+            <text x="240" y="327" font-size="10" fill="#F1F4EF" text-anchor="middle" font-family="sans-serif">Footer: contact + last modified</text>
+          </svg>
+          <figcaption>Desktop view: navigation in the header, two columns, three-across cards.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="currentyear"></span> David Kwablah Honu | Accra, Ghana</p>
+    <p>Last Modified: <span id="lastModified"></span></p>
+  </footer>
+
+  <script>
+    document.querySelector("#currentyear").textContent = new Date().getFullYear();
+    document.querySelector("#lastModified").textContent = document.lastModified;
+  </script>
+</body>
+</html>
