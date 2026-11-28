@@ -98,6 +98,7 @@ const temples = [
 
 const main = document.querySelector("main");
 const pageTitle = document.querySelector("main h1");
+const navLinks = document.querySelectorAll("#nav a");
 
 // Get the year from a string like "1888, May, 21"
 function getYear(temple) {
@@ -109,30 +110,32 @@ function createTempleCard(templeList) {
   // Remove the cards that are currently displayed
   main.querySelectorAll("figure").forEach((card) => card.remove());
 
+  const fragment = document.createDocumentFragment();
+
   templeList.forEach((temple) => {
     const card = document.createElement("figure");
-
-    const name = document.createElement("figcaption");
-    name.textContent = temple.templeName;
-
-    const details = document.createElement("div");
-    details.classList.add("details");
-    details.innerHTML = `
-      <p><span class="label">Location:</span> ${temple.location}</p>
-      <p><span class="label">Dedicated:</span> ${temple.dedicated}</p>
-      <p><span class="label">Size:</span> ${temple.area.toLocaleString()} sq ft</p>
-    `;
 
     const img = document.createElement("img");
     img.src = temple.imageUrl;
     img.alt = `${temple.templeName} Temple`;
     img.loading = "lazy";
+    img.decoding = "async";
     img.width = 400;
     img.height = 250;
 
-    card.append(name, details, img);
-    main.appendChild(card);
+    const caption = document.createElement("figcaption");
+    caption.innerHTML = `
+      <h2>${temple.templeName}</h2>
+      <p><span class="label">Location:</span> ${temple.location}</p>
+      <p><span class="label">Dedicated:</span> ${temple.dedicated}</p>
+      <p><span class="label">Size:</span> ${temple.area.toLocaleString()} sq ft</p>
+    `;
+
+    card.append(img, caption);
+    fragment.appendChild(card);
   });
+
+  main.appendChild(fragment);
 }
 
 // Filters for the navigation menu
@@ -144,12 +147,17 @@ const filters = {
   small: { title: "Small", test: (t) => t.area < 10000 }
 };
 
-document.querySelectorAll("#nav a").forEach((link) => {
+navLinks.forEach((link) => {
   link.addEventListener("click", (event) => {
     event.preventDefault();
     const filter = filters[link.dataset.filter];
 
     pageTitle.textContent = filter.title;
+
+    // Keep the highlighted menu item in sync with the current filter
+    navLinks.forEach((a) => a.removeAttribute("aria-current"));
+    link.setAttribute("aria-current", "page");
+
     createTempleCard(temples.filter(filter.test));
 
     // Close the mobile menu after choosing
