@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Share your experience with a product you have installed.">
+  <title>Product Review Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/form.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Review a product</h1>
+    <p>Tell us how it has worked out since you installed it.</p>
+  </header>
+
+  <main>
+    <form action="review.html" method="get">
+
+      <div class="field">
+        <label for="productName">Product name</label>
+        <select id="productName" name="productName" required>
+          <option value="" disabled selected>Select a Product ...</option>
+        </select>
+      </div>
+
+      <fieldset class="field">
+        <legend>Overall rating</legend>
+        <div class="stars">
+          <input type="radio" id="star5" name="rating" value="5" required>
+          <label for="star5" title="5 stars"><span class="sr-only">5 stars</span></label>
+          <input type="radio" id="star4" name="rating" value="4" required>
+          <label for="star4" title="4 stars"><span class="sr-only">4 stars</span></label>
+          <input type="radio" id="star3" name="rating" value="3" required>
+          <label for="star3" title="3 stars"><span class="sr-only">3 stars</span></label>
+          <input type="radio" id="star2" name="rating" value="2" required>
+          <label for="star2" title="2 stars"><span class="sr-only">2 stars</span></label>
+          <input type="radio" id="star1" name="rating" value="1" required>
+          <label for="star1" title="1 star"><span class="sr-only">1 star</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="installDate">Date of installation</label>
+        <input type="date" id="installDate" name="installDate" required>
+      </div>
+
+      <fieldset class="field">
+        <legend>Useful features <span class="hint">(select all that apply)</span></legend>
+        <div class="check">
+          <input type="checkbox" id="featDurability" name="features" value="Durability">
+          <label for="featDurability">Durability</label>
+        </div>
+        <div class="check">
+          <input type="checkbox" id="featEase" name="features" value="Ease of use">
+          <label for="featEase">Ease of use</label>
+        </div>
+        <div class="check">
+          <input type="checkbox" id="featPerformance" name="features" value="Performance">
+          <label for="featPerformance">Performance</label>
+        </div>
+        <div class="check">
+          <input type="checkbox" id="featDesign" name="features" value="Design">
+          <label for="featDesign">Design</label>
+        </div>
+        <div class="check">
+          <input type="checkbox" id="featValue" name="features" value="Value for money">
+          <label for="featValue">Value for money</label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="writtenReview">Written review <span class="hint">(optional)</span></label>
+        <textarea id="writtenReview" name="writtenReview" rows="5"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="userName">Your name <span class="hint">(optional)</span></label>
+        <input type="text" id="userName" name="userName" autocomplete="name">
+      </div>
+
+      <input type="submit" value="Submit review">
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Your Name &middot; WDD 231 &middot; Last modified: <span id="lastModified"></span></p>
+  </footer>
+</body>
+</html>
